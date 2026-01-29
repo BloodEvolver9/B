@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Security Scan</title>
+  <style>
+    body {
+      background: black;
+      color: #00ff00;
+      font-family: monospace;
+      text-align: center;
+      padding-top: 50px;
+    }
+    .warning {
+      color: red;
+      font-size: 24px;
+      display: none;
+    }
+    .progress {
+      width: 80%;
+      height: 25px;
+      border: 2px solid #00ff00;
+      margin: 20px auto;
+    }
+    .bar {
+      height: 100%;
+      width: 0%;
+      background: #00ff00;
+    }
+    .prank {
+      display: none;
+      color: white;
+      font-size: 28px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🔍 Scanning Device...</h1>
+
+<div class="progress">
+  <div class="bar" id="bar"></div>
+</div>
+
+<p id="status">Initializing scan...</p>
+
+<div class="warning" id="warning">
+  ⚠️ VIRUS DETECTED ⚠️<br>
+  Immediate action required!
+</div>
+
+<div class="prank" id="prank">
+  😂 YOU GOT PRANKED 😂<br><br>
+  No virus. No hack. Just vibes.<br>
+  Close this tab 😎
+</div>
+
+<script>
+  let bar = document.getElementById("bar");
+  let status = document.getElementById("status");
+  let warning = document.getElementById("warning");
+  let prank = document.getElementById("prank");
+
+  let progress = 0;
+
+  let scan = setInterval(() => {
+    progress += 5;
+    bar.style.width = progress + "%";
+
+    if (progress === 30) status.innerText = "Checking system files...";
+    if (progress === 60) status.innerText = "Detecting threats...";
+    if (progress === 90) status.innerText = "Finalizing scan...";
+
+    if (progress >= 100) {
+      clearInterval(scan);
+      status.style.display = "none";
+      warning.style.display = "block";
+
+      setTimeout(() => {
+        warning.style.display = "none";
+        prank.style.display = "block";
+      }, 3000);
+    }
+  }, 200);
+</script>
+
+</body>
+</html>
